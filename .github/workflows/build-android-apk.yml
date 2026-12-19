@@ -1,0 +1,101 @@
+name: Build KuraStream Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: 'URL publik aplikasi KuraStream yang sudah di-Publish (diawali https://)'
+        required: true
+        default: 'https://wajikanime-stream.ai.studio'
+        type: string
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Create Capacitor Android shell
+        env:
+          INPUT_APP_URL: ${{ inputs.app_url }}
+        run: |
+          mkdir -p android-shell/www
+          node -e '
+            const fs = require("fs");
+            const raw = (process.env.INPUT_APP_URL || "").trim();
+            let parsed;
+            try {
+              parsed = new URL(raw);
+            } catch {
+              throw new Error("APP_URL tidak valid. Harus diawali https://");
+            }
+            if (parsed.protocol !== "https:") {
+              throw new Error("APP_URL wajib memakai https://");
+            }
+            const cleanUrl = parsed.origin + (parsed.pathname === "/" ? "" : parsed.pathname);
+
+            fs.writeFileSync("android-shell/package.json", JSON.stringify({
+              name: "kurastream-android-shell",
+              private: true,
+              version: "1.0.0"
+            }, null, 2));
+
+            fs.writeFileSync("android-shell/capacitor.config.json", JSON.stringify({
+              appId: "app.kurastream.mobile",
+              appName: "KuraStream",
+              webDir: "www",
+              backgroundColor: "#07070B",
+              server: {
+                url: cleanUrl,
+                cleartext: false
+              },
+              android: {
+                allowMixedContent: true,
+                backgroundColor: "#07070B"
+              }
+            }, null, 2));
+
+            fs.writeFileSync("android-shell/www/index.html", `<!doctype html>
+          <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>KuraStream</title>
+          <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#07070B;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px}</style>
+          </head><body><div><h1>KuraStream</h1><p>Pastikan HP terhubung ke internet lalu buka kembali aplikasi.</p></div></body></html>`);
+          '
+
+      - name: Install Capacitor and add Android project
+        working-directory: android-shell
+        run: |
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android-shell/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload KuraStream APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KuraStream-APK
+          path: android-shell/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

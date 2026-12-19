@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #07070b;
+    color: #f4f4f6;
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Ultra-light Liquid Glass Material (zero backdrop-filter blur for smooth 60fps mobile scrolling) */
+.liquid-glass {
+  position: relative;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.02) 45%,
+      rgba(255, 255, 255, 0.05) 100%
+    ),
+    rgba(13, 13, 22, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.liquid-glass-subtle {
+  position: relative;
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(255, 255, 255, 0.015) 55%,
+      rgba(255, 255, 255, 0.035) 100%
+    ),
+    rgba(18, 18, 29, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 4px 14px -8px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.liquid-glass-pill {
+  position: relative;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.035) 50%,
+      rgba(255, 255, 255, 0.08) 100%
+    ),
+    rgba(14, 14, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 10px 24px -8px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34);
+}
+
+.liquid-glass-orange {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 146, 60, 0.92) 0%,
+    rgba(249, 115, 22, 0.88) 50%,
+    rgba(234, 88, 12, 0.94) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 8px 20px -6px rgba(249, 115, 22, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Animated Galaxy Name Gradient for Premium Members */
+@keyframes galaxy-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.galaxy-name-text {
+  background-image: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #a855f7 22%,
+    #f472b6 44%,
+    #60a5fa 66%,
+    #c084fc 84%,
+    #38bdf8 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: galaxy-shimmer 5.5s ease-in-out infinite;
+}
+
+/* Cinematic Moving Anime Banner Motion */
+@keyframes anime-banner-pan-a {
+  0% {
+    transform: scale(1.06) translate3d(-1.5%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.16) translate3d(1.6%, 1.0%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.5%, -0.8%, 0);
+  }
+}
+
+@keyframes anime-banner-pan-b {
+  0% {
+    transform: scale(1.12) translate3d(1.4%, -1.0%, 0);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-1.4%, 1.0%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(1.4%, -1.0%, 0);
+  }
+}
+
+.anime-banner-motion-a {
+  animation: anime-banner-pan-a 16s ease-in-out infinite;
+}
+
+.anime-banner-motion-b {
+  animation: anime-banner-pan-b 18s ease-in-out infinite;
+}
+
+.anime-banner-paused {
+  animation-play-state: paused !important;
+}
+
+/* Rarity Frame Glows for Avatars & Gacha */
+@keyframes legend-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 18px rgba(251, 191, 36, 0.72),
+      0 0 38px rgba(249, 115, 22, 0.45),
+      inset 0 0 10px rgba(254, 243, 199, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 28px rgba(251, 191, 36, 0.95),
+      0 0 54px rgba(244, 63, 94, 0.55),
+      inset 0 0 14px rgba(255, 255, 255, 0.55);
+  }
+}
+
+@keyframes epic-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(168, 85, 247, 0.65),
+      0 0 32px rgba(99, 102, 241, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(192, 132, 252, 0.9),
+      0 0 46px rgba(236, 72, 153, 0.4);
+  }
+}
+
+.legend-ring-glow {
+  animation: legend-glow-pulse 2.8s ease-in-out infinite;
+}
+
+.epic-ring-glow {
+  animation: epic-glow-pulse 3.4s ease-in-out infinite;
+}
+
+@keyframes obito-eye-awaken-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  24% {
+    transform: rotate(90deg) scale(1);
+  }
+  38% {
+    transform: rotate(620deg) scale(1.07);
+  }
+  48% {
+    transform: rotate(900deg) scale(1.02);
+  }
+  80% {
+    transform: rotate(1080deg) scale(1);
+  }
+  92% {
+    transform: rotate(1260deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(1440deg) scale(1);
+  }
+}
+
+@keyframes obito-tomoe-morph {
+  0%, 24% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  34% {
+    opacity: 0.92;
+    transform: scale(1.12) rotate(120deg);
+  }
+  42% {
+    opacity: 0;
+    transform: scale(0.72) rotate(260deg);
+  }
+  84% {
+    opacity: 0;
+    transform: scale(0.78) rotate(260deg);
+  }
+  92% {
+    opacity: 0.85;
+    transform: scale(1.06) rotate(330deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+@keyframes obito-mangekyou-morph {
+  0%, 28% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-140deg);
+  }
+  38% {
+    opacity: 0.9;
+    transform: scale(1.08) rotate(-18deg);
+  }
+  44%, 82% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  90% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(75deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.45) rotate(140deg);
+  }
+}
+
+@keyframes obito-awaken-flash {
+  0%, 29% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  36% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+  46% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes obito-kamui-counter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes obito-aura-pulse {
+  0%, 24% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+  46%, 80% {
+    opacity: 0.88;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.52;
+    transform: scale(0.92);
+  }
+}
+
+.sharingan-spin {
+  animation: obito-eye-awaken-spin 10s cubic-bezier(0.32, 0.08, 0.24, 1) infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.sharingan-tomoe-layer {
+  animation: obito-tomoe-morph 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.sharingan-ms-layer {
+  animation: obito-mangekyou-morph 10s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.sharingan-flash-ring {
+  animation: obito-awaken-flash 10s ease-out infinite;
+}
+
+.kamui-vortex-spin {
+  animation: obito-kamui-counter 14s linear infinite;
+}
+
+.sharingan-glow-pulse {
+  animation: obito-aura-pulse 10s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
